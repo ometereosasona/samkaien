@@ -1,0 +1,54 @@
+
+<!-- SAM KAIEN PAYMENT SECTION -->
+
+<section id="payment">
+
+    <h1>UNLOCK SAM KAIEN</h1>
+
+    <h2>₦2,000</h2>
+
+    <p>
+        Pay once and enjoy
+        SAM KAIEN: THE LEGEND OF THE SEVEN SOULS.
+    </p>
+
+    <h3>PAY WITH OPay</h3>
+
+    <p>Transfer ₦2,000 to the OPay account provided by the administrator.</p>
+
+    <p>Account details will be provided privately.</p>
+
+    <h3>PAYMENT CONFIRMATION</h3>
+
+    <form id="paymentForm">
+
+        <label>Your Name</label>
+        <input type="text" id="name" required>
+
+        <label>Your Email</label>
+        <input type="email" id="email" required>
+
+        <label>Payment Reference</label>
+        <input type="text" id="reference" required>
+
+        <button type="submit">SUBMIT PAYMENT</button>
+
+    </form>
+
+    <p id="message">
+        Your payment will be checked before access is granted.
+    </p>
+
+</section>
+
+<script>
+document.getElementById("paymentForm").addEventListener("submit",
+function(event) {
+    event.preventDefault();
+
+    document.getElementById("message").textContent =
+    "Your payment details have been entered. Please wait for administrator verification.";
+});
+</script>
+
+<!-- END PAYMENT SECTION -->
