@@ -30,6 +30,7 @@
 
     <nav class="site-nav" aria-label="Main navigation">
         <a class="brand-mark" href="#top">SK<span>✦</span></a>
+        <a href="search.html">Search</a>
         <a href="#characters">Characters</a>
         <a href="#souls">Seven Souls</a>
         <a href="#chapter1">The story</a>
@@ -43,11 +44,12 @@
         <p>In Aetheria, ancient powers are stirring. Follow Kaien and his friends as they uncover the truth behind the Seven Souls—and the mysterious eighth symbol.</p>
     </section>
 
-    <section class="site-search section-wrap" aria-labelledby="search-title">
-        <label id="search-title" for="site-search-input">Search characters and chapters</label>
-        <input id="site-search-input" type="search" placeholder="Try “Akira”, “Silver Soul” or “Shadow Castle”" autocomplete="off" aria-controls="search-results">
-        <p id="search-status" class="search-status" aria-live="polite">Search characters and chapters in Aetheria.</p>
-        <ul id="search-results" class="search-results"></ul>
+    <section class="home-search section-wrap">
+        <div>
+            <p class="eyebrow">FIND YOUR NEXT CLUE</p>
+            <h2>Looking for a character or chapter?</h2>
+        </div>
+        <a class="button button-primary" href="search.html">Open story search <span aria-hidden="true">→</span></a>
     </section>
 
     <section class="soul-quiz section-wrap" id="soul-quiz">
@@ -302,54 +304,6 @@
         <a class="to-top" href="#top">Back to the beginning ↑</a>
     </footer>
     <script>
-        var searchInput = document.getElementById("site-search-input");
-        var searchResults = document.getElementById("search-results");
-        var searchStatus = document.getElementById("search-status");
-
-        searchInput.addEventListener("input", function () {
-            var terms = searchInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-            searchResults.replaceChildren();
-
-            if (terms.length === 0) {
-                searchStatus.textContent = "Search characters and chapters in Aetheria.";
-                return;
-            }
-
-            var matches = Array.from(document.querySelectorAll(".character-card, .chapter-section"))
-                .map(function (item) {
-                    var heading = item.querySelector("h1, h3");
-                    var text = item.textContent.replace(/\s+/g, " ").trim();
-                    return { item: item, title: heading.textContent.trim(), text: text.toLowerCase(), fullText: text };
-                })
-                .filter(function (entry) {
-                    return terms.every(function (term) {
-                        return entry.text.includes(term);
-                    });
-                });
-
-            matches.forEach(function (entry) {
-                var result = document.createElement("li");
-                var link = document.createElement("a");
-                var title = document.createElement("strong");
-                var snippet = document.createElement("span");
-                var firstMatch = entry.text.indexOf(terms[0]);
-                var snippetStart = Math.max(0, firstMatch - 45);
-
-                link.href = "#" + entry.item.id;
-                title.textContent = entry.title;
-                snippet.textContent = (snippetStart > 0 ? "…" : "") +
-                    entry.fullText.slice(snippetStart, snippetStart + 130) +
-                    (snippetStart + 130 < entry.fullText.length ? "…" : "");
-                link.append(title, snippet);
-                result.append(link);
-                searchResults.append(result);
-            });
-
-            searchStatus.textContent = matches.length
-                ? matches.length + (matches.length === 1 ? " result found." : " results found.")
-                : "No characters or chapters found. Try another search.";
-        });
-
         document.querySelectorAll(".quiz-options button").forEach(function (button) {
             button.addEventListener("click", function () {
                 document.getElementById("quiz-result").textContent =

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090d1c">
+    <meta name="description" content="Search the characters and chapters of Sam Kaien: The Legend of the Seven Souls.">
+    <title>Story Search | Sam Kaien</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a class="brand-mark" href="index.html">SK<span>✦</span></a>
+        <a href="index.html#characters">Characters</a>
+        <a href="index.html#souls">Seven Souls</a>
+        <a href="index.html#chapter1">The story</a>
+        <a class="nav-unlock" href="payment.html">Support the story <span aria-hidden="true">↗</span></a>
+    </nav>
+
+    <main class="search-page">
+        <a class="back-link" href="index.html">&larr; Back to Sam Kaien</a>
+        <section class="site-search" aria-labelledby="search-title">
+            <p class="eyebrow">EXPLORE AETHERIA</p>
+            <h1 id="search-title">Search the story</h1>
+            <p>Find characters, ancient souls, and moments from all seven chapters.</p>
+            <label for="site-search-input">What are you looking for?</label>
+            <input id="site-search-input" type="search" placeholder="Try “Akira”, “Silver Soul” or “Shadow Castle”" autocomplete="off" aria-controls="search-results">
+            <p id="search-status" class="search-status" aria-live="polite">Loading story index...</p>
+            <ul id="search-results" class="search-results"></ul>
+        </section>
+    </main>
+
+    <script>
+        var searchInput = document.getElementById("site-search-input");
+        var searchResults = document.getElementById("search-results");
+        var searchStatus = document.getElementById("search-status");
+        var searchEntries = [];
+
+        fetch("index.html")
+            .then(function (response) {
+                if (!response.ok) throw new Error("Story index unavailable.");
+                return response.text();
+            })
+            .then(function (html) {
+                var storyDocument = new DOMParser().parseFromString(html, "text/html");
+                searchEntries = Array.from(storyDocument.querySelectorAll(".character-card, .chapter-section"))
+                    .map(function (item) {
+                        var heading = item.querySelector("h1, h3");
+                        var text = item.textContent.replace(/\s+/g, " ").trim();
+                        return {
+                            id: item.id,
+                            title: heading.textContent.trim(),
+                            text: text.toLowerCase(),
+                            fullText: text
+                        };
+                    });
+                searchStatus.textContent = "Search characters and chapters in Aetheria.";
+                searchInput.disabled = false;
+                searchInput.focus();
+            })
+            .catch(function () {
+                searchStatus.textContent = "The story index could not be loaded. Please try again later.";
+            });
+
+        searchInput.disabled = true;
+        searchInput.addEventListener("input", function () {
+            var terms = searchInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+            searchResults.replaceChildren();
+
+            if (terms.length === 0) {
+                searchStatus.textContent = "Search characters and chapters in Aetheria.";
+                return;
+            }
+
+            var matches = searchEntries.filter(function (entry) {
+                return terms.every(function (term) {
+                    return entry.text.includes(term);
+                });
+            });
+
+            matches.forEach(function (entry) {
+                var result = document.createElement("li");
+                var link = document.createElement("a");
+                var title = document.createElement("strong");
+                var snippet = document.createElement("span");
+                var firstMatch = entry.text.indexOf(terms[0]);
+                var snippetStart = Math.max(0, firstMatch - 45);
+
+                link.href = "index.html#" + encodeURIComponent(entry.id);
+                title.textContent = entry.title;
+                snippet.textContent = (snippetStart > 0 ? "…" : "") +
+                    entry.fullText.slice(snippetStart, snippetStart + 130) +
+                    (snippetStart + 130 < entry.fullText.length ? "…" : "");
+                link.append(title, snippet);
+                result.append(link);
+                searchResults.append(result);
+            });
+
+            searchStatus.textContent = matches.length
+                ? matches.length + (matches.length === 1 ? " result found." : " results found.")
+                : "No characters or chapters found. Try another search.";
+        });
+    </script>
+</body>
+
+</html>

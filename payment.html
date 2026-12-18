@@ -29,37 +29,44 @@
                 <strong>9052953681</strong>
             </p>
 
-            <h3>COUPON</h3>
-            <p>Coupon access is not needed while the chapters are free to read.</p>
-            <form id="coupon-form">
-                <fieldset disabled>
-                    <label for="coupon">Coupon code</label>
-                    <input type="text" id="coupon" name="coupon" autocomplete="off">
-                    <button type="button">REDEEM COUPON</button>
-                </fieldset>
-            </form>
-
-            <h3>PAYMENT DETAILS</h3>
-            <p>Payment tracking is not connected. The detail fields are unavailable, and a transfer is not required to read the story.</p>
+            <h3>SUBMIT A TRANSFER REFERENCE</h3>
+            <p>After transferring, enter your details to prepare an email for manual review. The chapters are free to read whether or not you pay.</p>
             <form id="payment-request-form">
-                <fieldset disabled>
-                    <label for="name">Your name</label>
-                    <input type="text" id="name" name="name" maxlength="120" autocomplete="name">
+                <label for="name">Your name</label>
+                <input type="text" id="name" name="name" maxlength="120" autocomplete="name" required>
 
-                    <label for="email">Your email</label>
-                    <input type="email" id="email" name="email" maxlength="254" autocomplete="email">
+                <label for="email">Your email</label>
+                <input type="email" id="email" name="email" maxlength="254" autocomplete="email" required>
 
-                    <label for="reference">OPay payment reference</label>
-                    <input type="text" id="reference" name="reference" maxlength="160">
-                    <button type="button">SEND FOR REVIEW</button>
-                </fieldset>
+                <label for="reference">OPay payment reference</label>
+                <input type="text" id="reference" name="reference" maxlength="160" required>
+                <button type="submit">PREPARE EMAIL</button>
             </form>
 
-            <p id="checkout-status" class="payment-notice" role="status" aria-live="polite">
-                The story is public and does not require payment. Do not enter personal details here.
-            </p>
+            <p id="checkout-status" class="payment-notice" role="status" aria-live="polite">Your details stay in your browser until you choose to open and send the email.</p>
+            <a id="email-fallback" class="email-fallback" href="#" hidden>Open the prepared email</a>
         </section>
     </main>
+    <script>
+        document.getElementById("payment-request-form").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            var name = document.getElementById("name").value.trim();
+            var email = document.getElementById("email").value.trim();
+            var reference = document.getElementById("reference").value.trim();
+            var subject = "Sam Kaien OPay transfer reference";
+            var body = "Hello,\n\nI made an optional OPay support transfer for Sam Kaien.\n\n" +
+                "Name: " + name + "\nEmail: " + email + "\nPayment reference: " + reference +
+                "\n\nPlease verify the transfer manually.";
+            var mailLink = document.getElementById("email-fallback");
+
+            mailLink.href = "mailto:osasonaometere@gmail.com?subject=" +
+                encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+            mailLink.hidden = false;
+            document.getElementById("checkout-status").textContent =
+                "Review the prepared message and choose Open the prepared email. Your email app must send it; the website does not submit or store it.";
+        });
+    </script>
 </body>
 
 </html>
