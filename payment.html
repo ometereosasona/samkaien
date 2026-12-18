@@ -23,37 +23,21 @@
             </p>
 
             <h3>PAY WITH OPay</h3>
-            <p>Transfer ₦2,000 to the OPay account provided by the administrator.</p>
-            <p>Account details will be provided privately.</p>
+            <p>Transfer ₦2,000 to this OPay account:</p>
+            <p class="account-number">
+                <span>OPay account number</span>
+                <strong>9052953681</strong>
+            </p>
 
-            <h3>PAYMENT CONFIRMATION</h3>
+            <h3>GOT A COUPON?</h3>
+            <p>Use <strong>samuel100</strong> for 100% off. This public code can be used by anyone.</p>
 
-            <form id="paymentForm">
-                <label for="name">Your Name</label>
-                <input type="text" id="name" name="name" required>
-
-                <label for="email">Your Email</label>
-                <input type="email" id="email" name="email" required>
-
-                <label for="reference">Payment Reference</label>
-                <input type="text" id="reference" name="reference" required>
-
-                <button type="submit">SUBMIT PAYMENT</button>
-            </form>
-
-            <p id="message" role="status">
-                Your payment will be checked before access is granted.
+            <p>After transferring, contact the site owner with your payment reference for manual review.</p>
+            <p class="payment-notice" role="note">
+                This website does not currently verify transfers or restrict access to the story. The chapters are already public.
             </p>
         </section>
     </main>
-
-    <script>
-        document.getElementById("paymentForm").addEventListener("submit", function (event) {
-            event.preventDefault();
-            document.getElementById("message").textContent =
-                "Your payment details have been entered. Please wait for administrator verification.";
-        });
-    </script>
 </body>
 
 </html>

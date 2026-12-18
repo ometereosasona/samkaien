@@ -497,6 +497,33 @@ section[id^="chapter"] > p {
     color: var(--silver);
 }
 
+.payment-card .account-number {
+    display: grid;
+    gap: 2px;
+    padding: 14px 16px;
+    border: 1px solid rgba(183, 215, 255, 0.3);
+    border-radius: 10px;
+    background: #0c1222;
+}
+
+.account-number span {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.account-number strong {
+    color: var(--silver);
+    font-size: 1.5rem;
+    letter-spacing: 0.06em;
+}
+
+.payment-card .payment-notice {
+    padding: 12px;
+    border-left: 3px solid var(--gold);
+    background: rgba(243, 207, 139, 0.08);
+    font-size: 0.9rem;
+}
+
 .payment-card p {
     color: var(--muted);
 }
