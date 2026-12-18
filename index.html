@@ -4,68 +4,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ww.Samkaien</title>
+    <meta name="theme-color" content="#090d1c">
+    <meta name="description" content="Enter Aetheria and discover Sam Kaien: The Legend of the Seven Souls.">
+    <title>Sam Kaien | The Legend of the Seven Souls</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="home-page">
 
     <!-- WEBSITE INTRODUCTION -->
-    <header>
-        <h1>SAM KAIEN</h1>
-        <h2>THE LEGEND OF THE SEVEN SOULS</h2>
-        <p>Seven Souls. One Destiny. A Legend Begins.</p>
+    <header class="hero" id="top">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-content">
+            <p class="eyebrow">✦ AETHERIA IS CALLING ✦</p>
+            <h1>SAM <span>KAIEN</span></h1>
+            <h2>THE LEGEND OF THE SEVEN SOULS</h2>
+            <p class="hero-tagline">Seven souls. One destiny. A legend begins.</p>
+            <div class="hero-actions">
+                <a class="button button-primary" href="#chapter1">Begin the story <span aria-hidden="true">→</span></a>
+                <a class="button button-quiet" href="#soul-quiz">Discover your soul</a>
+            </div>
+            <div class="hero-orbit" aria-hidden="true"><span>✦</span></div>
+        </div>
     </header>
 
-    <nav>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a class="brand-mark" href="#top">SK<span>✦</span></a>
         <a href="#characters">Characters</a>
-        <a href="#chapter1">Chapter 1</a>
-        <a href="#chapter2">Chapter 2</a>
-        <a href="#chapter3">Chapter 3</a>
-        <a href="#chapter4">Chapter 4</a>
-        <a href="#chapter5">Chapter 5</a>
-        <a href="#chapter6">Chapter 6</a>
-        <a href="#chapter7">Chapter 7</a>
-        <a href="payment.html">Unlock / Pay</a>
+        <a href="#souls">Seven Souls</a>
+        <a href="#chapter1">The story</a>
+        <a class="nav-unlock" href="payment.html">Unlock the story <span aria-hidden="true">↗</span></a>
     </nav>
 
-    <!-- CHARACTERS -->
-    <section id="characters">
-        <h1>MEET THE CHARACTERS</h1>
+    <main>
+    <section class="intro-section">
+        <p class="eyebrow">THE PROPHECY AWAKENS</p>
+        <h2>A world on the edge of darkness.</h2>
+        <p>In Aetheria, ancient powers are stirring. Follow Kaien and his friends as they uncover the truth behind the Seven Souls—and the mysterious eighth symbol.</p>
+    </section>
 
-        <h2>Sam Kaien</h2>
-        <img src="images/kaien.png" alt="Sam Kaien" width="300">
-        <p>
-            Sam Kaien is a sixteen-year-old boy with black hair
-            and mysterious silver-blue eyes. He carries the
-            legendary Silver Soul and has a strange mark on
-            his right wrist.
-        </p>
+    <section class="soul-quiz section-wrap" id="soul-quiz">
+        <div>
+            <p class="eyebrow">A LITTLE AETHERIAN MAGIC</p>
+            <h2>Which soul would choose you?</h2>
+            <p>Pick the strength that feels most like you.</p>
+        </div>
+        <div class="quiz-options" role="group" aria-label="Choose your strongest quality">
+            <button type="button" data-soul="Fire" data-message="Bold, passionate, and impossible to hold back.">🔥 Courage</button>
+            <button type="button" data-soul="Water" data-message="Calm, caring, and stronger than you look.">💧 Kindness</button>
+            <button type="button" data-soul="Lightning" data-message="Quick-thinking, curious, and always moving forward.">⚡ Curiosity</button>
+            <button type="button" data-soul="Silver" data-message="Steadfast, hopeful, and a light for your friends.">🌙 Hope</button>
+        </div>
+        <p class="quiz-result" id="quiz-result" aria-live="polite">Choose a quality to reveal your soul.</p>
+    </section>
 
-        <h2>Akira</h2>
-        <img src="images/akira.png" alt="Akira" width="300">
-        <p>
-            Akira is a brave girl with long red hair and golden
-            eyes. She controls the powerful element of fire.
-        </p>
+    <section id="characters" class="section-wrap">
+        <div class="section-heading">
+            <p class="eyebrow">THE ONES WHO WILL CHANGE AETHERIA</p>
+            <h2>Meet the characters</h2>
+            <p>Every hero carries a secret. Every friendship could change the fate of a kingdom.</p>
+        </div>
+        <div class="character-grid">
+            <article class="character-card character-silver">
+                <div class="character-symbol" aria-hidden="true">☾</div>
+                <p class="character-role">THE SILVER SOUL</p>
+                <h3>Sam Kaien</h3>
+                <p>A sixteen-year-old with silver-blue eyes, a mysterious wrist mark, and a destiny he never asked for.</p>
+            </article>
+            <article class="character-card character-fire">
+                <div class="character-symbol" aria-hidden="true">✹</div>
+                <p class="character-role">THE FIRE WIELDER</p>
+                <h3>Akira</h3>
+                <p>Brave and impossible to ignore, Akira commands fire with a fierce heart and unshakable courage.</p>
+            </article>
+            <article class="character-card character-lightning">
+                <div class="character-symbol" aria-hidden="true">ϟ</div>
+                <p class="character-role">THE LIGHTNING WARRIOR</p>
+                <h3>Ren</h3>
+                <p>A swift, white-haired warrior whose lightning-fast moves make him a formidable ally.</p>
+            </article>
+            <article class="character-card character-shadow">
+                <div class="character-symbol" aria-hidden="true">✧</div>
+                <p class="character-role">THE GIRL IN THE SHADOWS</p>
+                <h3>Zora</h3>
+                <p>Mysterious and fiercely loyal, Zora holds a secret connection to the Shadow Emperor.</p>
+            </article>
+        </div>
+    </section>
 
-        <h2>Ren</h2>
-        <img src="images/ren.png" alt="Ren" width="300">
-        <p>
-            Ren is a seventeen-year-old lightning warrior.
-            He has white hair and incredible speed.
-        </p>
-
-        <h2>Zora</h2>
-        <img src="images/zora.png" alt="Zora" width="300">
-        <p>
-            Zora has violet hair and mysterious purple eyes.
-            She has a secret connection to the Shadow Emperor.
-        </p>
+    <section id="souls" class="souls-section section-wrap">
+        <div class="section-heading">
+            <p class="eyebrow">AN ANCIENT POWER, A NEW HOPE</p>
+            <h2>The Seven Ancient Souls</h2>
+            <p>Seven powers. One fragile seal. Aetheria's future rests in their hands.</p>
+        </div>
+        <div class="soul-list">
+            <span class="soul-chip fire">🔥 Fire</span>
+            <span class="soul-chip water">💧 Water</span>
+            <span class="soul-chip earth">🌿 Earth</span>
+            <span class="soul-chip wind">🌬 Wind</span>
+            <span class="soul-chip lightning">⚡ Lightning</span>
+            <span class="soul-chip shadow">🌑 Shadow</span>
+            <span class="soul-chip silver">🌙 Silver</span>
+        </div>
     </section>
 
     <!-- CHAPTER 1 -->
-    <section id="chapter1">
+    <section id="chapter1" class="chapter-section section-wrap">
         <h1>CHAPTER 1: THE BOY WITH THE SILVER EYES</h1>
 
         <img src="images/chapter1-scene1.png" alt="Kaien beneath the silver moon" width="500">
@@ -101,7 +146,7 @@
     </section>
 
     <!-- CHAPTER 2 -->
-    <section id="chapter2">
+    <section id="chapter2" class="chapter-section section-wrap">
         <h1>CHAPTER 2: THE GIRL WHO COMMANDS FIRE</h1>
 
         <img src="images/chapter2-scene1.png" alt="Akira arrives at school" width="500">
@@ -131,7 +176,7 @@
     </section>
 
     <!-- CHAPTER 3 -->
-    <section id="chapter3">
+    <section id="chapter3" class="chapter-section section-wrap">
         <h1>CHAPTER 3: THE FORBIDDEN ACADEMY</h1>
 
         <img src="images/chapter3-scene1.png" alt="Celestial Academy" width="500">
@@ -161,7 +206,7 @@
     </section>
 
     <!-- CHAPTER 4 -->
-    <section id="chapter4">
+    <section id="chapter4" class="chapter-section section-wrap">
         <h1>CHAPTER 4: THE SEVEN ANCIENT SOULS</h1>
 
         <img src="images/chapter4-scene1.png" alt="The ancient seven souls" width="500">
@@ -192,7 +237,7 @@
     </section>
 
     <!-- CHAPTER 5 -->
-    <section id="chapter5">
+    <section id="chapter5" class="chapter-section section-wrap">
         <h1>CHAPTER 5: THE BETRAYAL OF A FRIEND</h1>
 
         <img src="images/chapter5-scene1.png" alt="Zora receives a mysterious message" width="500">
@@ -220,7 +265,7 @@
     </section>
 
     <!-- CHAPTER 6 -->
-    <section id="chapter6">
+    <section id="chapter6" class="chapter-section section-wrap">
         <h1>CHAPTER 6: THE RISE OF LORD VEYRON</h1>
 
         <img src="images/chapter6-scene1.png" alt="The Shadow Castle" width="500">
@@ -248,7 +293,7 @@
     </section>
 
     <!-- CHAPTER 7 -->
-    <section id="chapter7">
+    <section id="chapter7" class="chapter-section section-wrap">
         <h1>CHAPTER 7: THE FINAL SOUL – THE LEGEND OF KAIEN</h1>
 
         <img src="images/chapter7-scene1.png" alt="The final battle begins" width="500">
@@ -282,12 +327,50 @@
         </p>
     </section>
 
-    <!-- ENDING -->
-    <footer>
+    <!-- END OF STORY -->
+    </main>
+    <footer class="site-footer">
         <h1>THE END... FOR NOW</h1>
         <h2>SAM KAIEN WILL RETURN</h2>
         <p>Season 2: The Mystery of the Eighth Soul</p>
+        <a class="button button-primary" href="payment.html">Continue the adventure <span aria-hidden="true">→</span></a>
+        <a class="to-top" href="#top">Back to the beginning ↑</a>
     </footer>
+    <script>
+        document.querySelectorAll(".quiz-options button").forEach(function (button) {
+            button.addEventListener("click", function () {
+                document.getElementById("quiz-result").textContent =
+                    "The " + button.dataset.soul + " Soul chooses you: " + button.dataset.message;
+                document.querySelectorAll(".quiz-options button").forEach(function (option) {
+                    option.setAttribute("aria-pressed", String(option === button));
+                });
+            });
+        });
+
+        function replaceMissingImage(image) {
+            var art = document.createElement("div");
+            art.className = "image-fallback";
+            art.setAttribute("role", "img");
+            art.setAttribute("aria-label", image.alt);
+            var symbol = document.createElement("span");
+            symbol.setAttribute("aria-hidden", "true");
+            symbol.textContent = "✦";
+            var caption = document.createElement("p");
+            caption.textContent = image.alt;
+            art.append(symbol, caption);
+            image.replaceWith(art);
+        }
+
+        document.querySelectorAll("main img").forEach(function (image) {
+            if (image.complete && image.naturalWidth === 0) {
+                replaceMissingImage(image);
+            } else {
+                image.addEventListener("error", function () {
+                    replaceMissingImage(image);
+                }, { once: true });
+            }
+        });
+    </script>
 </body>
 
 </html>
