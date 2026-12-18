@@ -1,54 +1,59 @@
 
-<!-- SAM KAIEN PAYMENT SECTION -->
+<!DOCTYPE html>
+<html lang="en">
 
-<section id="payment">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unlock Sam Kaien</title>
+    <link rel="stylesheet" href="style.css">
+</head>
 
-    <h1>UNLOCK SAM KAIEN</h1>
+<body>
+    <main class="payment-page">
+        <a class="back-link" href="index.html">&larr; Back to Sam Kaien</a>
 
-    <h2>₦2,000</h2>
+        <section id="payment" class="payment-card">
+            <h1>UNLOCK SAM KAIEN</h1>
+            <h2>₦2,000</h2>
 
-    <p>
-        Pay once and enjoy
-        SAM KAIEN: THE LEGEND OF THE SEVEN SOULS.
-    </p>
+            <p>
+                Pay once and enjoy
+                SAM KAIEN: THE LEGEND OF THE SEVEN SOULS.
+            </p>
 
-    <h3>PAY WITH OPay</h3>
+            <h3>PAY WITH OPay</h3>
+            <p>Transfer ₦2,000 to the OPay account provided by the administrator.</p>
+            <p>Account details will be provided privately.</p>
 
-    <p>Transfer ₦2,000 to the OPay account provided by the administrator.</p>
+            <h3>PAYMENT CONFIRMATION</h3>
 
-    <p>Account details will be provided privately.</p>
+            <form id="paymentForm">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" required>
 
-    <h3>PAYMENT CONFIRMATION</h3>
+                <label for="email">Your Email</label>
+                <input type="email" id="email" name="email" required>
 
-    <form id="paymentForm">
+                <label for="reference">Payment Reference</label>
+                <input type="text" id="reference" name="reference" required>
 
-        <label>Your Name</label>
-        <input type="text" id="name" required>
+                <button type="submit">SUBMIT PAYMENT</button>
+            </form>
 
-        <label>Your Email</label>
-        <input type="email" id="email" required>
+            <p id="message" role="status">
+                Your payment will be checked before access is granted.
+            </p>
+        </section>
+    </main>
 
-        <label>Payment Reference</label>
-        <input type="text" id="reference" required>
+    <script>
+        document.getElementById("paymentForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+            document.getElementById("message").textContent =
+                "Your payment details have been entered. Please wait for administrator verification.";
+        });
+    </script>
+</body>
 
-        <button type="submit">SUBMIT PAYMENT</button>
-
-    </form>
-
-    <p id="message">
-        Your payment will be checked before access is granted.
-    </p>
-
-</section>
-
-<script>
-document.getElementById("paymentForm").addEventListener("submit",
-function(event) {
-    event.preventDefault();
-
-    document.getElementById("message").textContent =
-    "Your payment details have been entered. Please wait for administrator verification.";
-});
-</script>
-
-<!-- END PAYMENT SECTION -->
+</html>
