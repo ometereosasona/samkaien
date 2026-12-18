@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#090d1c">
     <meta name="description" content="Search the characters and chapters of Sam Kaien: The Legend of the Seven Souls.">
+    <meta name="chat-api-url" content="">
+    <meta name="turnstile-site-key" content="">
     <title>Story Search | Sam Kaien</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -13,15 +15,15 @@
 <body>
     <nav class="site-nav" aria-label="Main navigation">
         <a class="brand-mark" href="index.html">SK<span>✦</span></a>
-        <a href="index.html#characters">Characters</a>
-        <a href="index.html#souls">Seven Souls</a>
-        <a href="index.html#chapter1">The story</a>
+        <a href="#story-search">Search</a>
+        <a href="#chat">Chat with Sam</a>
+        <a href="#marketplace">Marketplace</a>
         <a class="nav-unlock" href="payment.html">Support the story <span aria-hidden="true">↗</span></a>
     </nav>
 
     <main class="search-page">
         <a class="back-link" href="index.html">&larr; Back to Sam Kaien</a>
-        <section class="site-search" aria-labelledby="search-title">
+        <section id="story-search" class="site-search" aria-labelledby="search-title">
             <p class="eyebrow">EXPLORE AETHERIA</p>
             <h1 id="search-title">Search the story</h1>
             <p>Find characters, ancient souls, and moments from all seven chapters.</p>
@@ -30,6 +32,86 @@
             <p id="search-status" class="search-status" aria-live="polite">Loading story index...</p>
             <ul id="search-results" class="search-results"></ul>
         </section>
+
+        <section id="chat" class="chat-card" aria-labelledby="chat-title">
+            <p class="eyebrow">A FRIEND FROM AETHERIA</p>
+            <h2 id="chat-title">Chat with Sam</h2>
+            <p class="chat-intro">Ask Sam about his adventures, his friends, or the Seven Souls.</p>
+
+            <div id="chat-messages" class="chat-messages" aria-live="polite" aria-label="Conversation with Sam">
+                <p class="chat-bubble sam-bubble"><strong>Sam</strong><span>Hey! I'm Sam Kaien. What would you like to know about Aetheria?</span></p>
+            </div>
+
+            <form id="chat-form" class="chat-form">
+                <label for="chat-input">Your message</label>
+                <div class="chat-compose">
+                    <input id="chat-input" name="message" type="text" maxlength="1000" placeholder="Ask Sam a question..." autocomplete="off" required disabled>
+                    <button class="button button-primary" type="submit" disabled>Send</button>
+                </div>
+            </form>
+            <div id="turnstile-widget" class="turnstile-widget" aria-label="Security check"></div>
+
+            <p id="chat-status" class="chat-status" role="status" aria-live="polite">
+                Sam's AI chat will be available after the private service and security check are connected.
+            </p>
+            <p class="chat-privacy">Don’t share passwords, payment information, or other private details in chat.</p>
+        </section>
+
+        <section id="marketplace" class="marketplace-section" aria-labelledby="marketplace-title">
+            <p class="eyebrow">THE AETHERIA MARKET</p>
+            <h2 id="marketplace-title">Community marketplace</h2>
+            <p class="marketplace-intro">Browse approved community products or submit your own listing for review. Buyers pay sellers directly; this website does not process or protect payments.</p>
+
+            <p id="marketplace-status" class="chat-status" role="status" aria-live="polite">
+                The marketplace will open when secure storage is connected.
+            </p>
+            <div id="product-grid" class="product-grid"></div>
+
+            <details class="listing-details">
+                <summary>Sell an item</summary>
+                <p>Listings stay private until the site owner approves them. Your account number appears publicly only after approval and your explicit consent.</p>
+                <form id="listing-form" class="listing-form">
+                    <fieldset id="listing-fields" disabled>
+                        <label for="product-title">Product name</label>
+                        <input id="product-title" name="title" type="text" maxlength="100" required>
+
+                        <label for="product-description">Description</label>
+                        <textarea id="product-description" name="description" rows="4" maxlength="1500" required></textarea>
+
+                        <label for="product-price">Price (NGN)</label>
+                        <input id="product-price" name="price" type="number" min="1" max="100000000" step="1" required>
+
+                        <label for="seller-name">Seller name</label>
+                        <input id="seller-name" name="sellerName" type="text" maxlength="100" autocomplete="name" required>
+
+                        <label for="seller-email">Contact email (private; visible only to the site owner)</label>
+                        <input id="seller-email" name="sellerEmail" type="email" maxlength="254" autocomplete="email" required>
+
+                        <label for="product-bank">Bank or wallet name</label>
+                        <input id="product-bank" name="bankName" type="text" maxlength="80" placeholder="For example, OPay" required>
+
+                        <label for="account-name">Account holder name</label>
+                        <input id="account-name" name="accountName" type="text" maxlength="120" required>
+
+                        <label for="account-number">Account number (10 digits)</label>
+                        <input id="account-number" name="accountNumber" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required>
+
+                        <label for="product-image">Product photo (JPEG, PNG, or WebP; up to 2 MB)</label>
+                        <input id="product-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" required>
+                        <img id="product-image-preview" class="product-image-preview" alt="Preview of your product photo" hidden>
+
+                        <label class="consent-label">
+                            <input id="account-consent" name="accountConsent" type="checkbox" required>
+                            I confirm I am authorized to use this account and consent to showing its details publicly if the listing is approved.
+                        </label>
+
+                        <button id="listing-submit" class="button button-primary" type="submit" disabled>SUBMIT FOR REVIEW</button>
+                    </fieldset>
+                </form>
+                <div id="listing-turnstile-widget" class="turnstile-widget" aria-label="Security check for seller listing"></div>
+                <p id="listing-submit-status" class="chat-status" role="status" aria-live="polite">A security check and marketplace connection are required to submit a listing.</p>
+            </details>
+        </section>
     </main>
 
     <script>
@@ -37,6 +119,214 @@
         var searchResults = document.getElementById("search-results");
         var searchStatus = document.getElementById("search-status");
         var searchEntries = [];
+        var chatApiUrl = document.querySelector('meta[name="chat-api-url"]').content.replace(/\/$/, "");
+        var turnstileSiteKey = document.querySelector('meta[name="turnstile-site-key"]').content.trim();
+        var chatForm = document.getElementById("chat-form");
+        var chatInput = document.getElementById("chat-input");
+        var chatMessages = document.getElementById("chat-messages");
+        var chatStatus = document.getElementById("chat-status");
+        var sendButton = chatForm.querySelector("button");
+        var turnstileToken = "";
+        var turnstileWidgetId = null;
+        var listingForm = document.getElementById("listing-form");
+        var listingFields = document.getElementById("listing-fields");
+        var listingButton = document.getElementById("listing-submit");
+        var listingStatus = document.getElementById("listing-submit-status");
+        var listingTurnstileToken = "";
+        var listingTurnstileWidgetId = null;
+        var isSending = false;
+        var conversation = [{
+            role: "assistant",
+            content: "Hey! I'm Sam Kaien. What would you like to know about Aetheria?"
+        }];
+
+        function loadTurnstile() {
+            if (!chatApiUrl || !turnstileSiteKey) return;
+
+            chatInput.disabled = false;
+            chatStatus.textContent = "Complete the security check before chatting with Sam.";
+
+            var turnstileScript = document.createElement("script");
+            turnstileScript.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+            turnstileScript.async = true;
+            turnstileScript.onload = function () {
+                turnstileWidgetId = window.turnstile.render("#turnstile-widget", {
+                    sitekey: turnstileSiteKey,
+                    callback: function (token) {
+                        turnstileToken = token;
+                        sendButton.disabled = isSending;
+                        chatStatus.textContent = isSending ? "Sam is thinking..." : "Sam is ready to chat.";
+                    },
+                    "expired-callback": function () {
+                        turnstileToken = "";
+                        sendButton.disabled = true;
+                        chatStatus.textContent = "The security check expired. Please complete it again.";
+                    },
+                    "error-callback": function () {
+                        turnstileToken = "";
+                        sendButton.disabled = true;
+                        chatStatus.textContent = "The security check could not load. Please refresh and try again.";
+                    }
+                });
+                listingFields.disabled = false;
+                listingStatus.textContent = "Complete the security check before submitting a listing.";
+                listingTurnstileWidgetId = window.turnstile.render("#listing-turnstile-widget", {
+                    sitekey: turnstileSiteKey,
+                    callback: function (token) {
+                        listingTurnstileToken = token;
+                        listingButton.disabled = false;
+                        listingStatus.textContent = "Security check complete. Your listing will still need approval.";
+                    },
+                    "expired-callback": function () {
+                        listingTurnstileToken = "";
+                        listingButton.disabled = true;
+                        listingStatus.textContent = "The security check expired. Complete it again before submitting.";
+                    },
+                    "error-callback": function () {
+                        listingTurnstileToken = "";
+                        listingButton.disabled = true;
+                        listingStatus.textContent = "The security check could not load. Please refresh and try again.";
+                    }
+                });
+            };
+            turnstileScript.onerror = function () {
+                chatStatus.textContent = "The security check could not load. Please refresh and try again.";
+            };
+            document.head.append(turnstileScript);
+        }
+        loadTurnstile();
+
+            var marketplaceStatus = document.getElementById("marketplace-status");
+            var productGrid = document.getElementById("product-grid");
+            var productImage = document.getElementById("product-image");
+            var imagePreview = document.getElementById("product-image-preview");
+            var imagePreviewUrl = "";
+
+            async function loadProducts() {
+                if (!chatApiUrl) return;
+                try {
+                    var response = await fetch(chatApiUrl + "/api/products");
+                    var result = await response.json();
+                    if (!response.ok || !Array.isArray(result.products)) {
+                        throw new Error(result.error || "Marketplace listings could not be loaded.");
+                    }
+                    productGrid.replaceChildren();
+                    if (result.products.length === 0) {
+                        marketplaceStatus.textContent = "No approved products yet. You can submit a listing for review.";
+                        return;
+                    }
+
+                    result.products.forEach(function (product) {
+                        var card = document.createElement("article");
+                        card.className = "product-card";
+                        var image = document.createElement("img");
+                        image.src = chatApiUrl + product.imageUrl;
+                        image.alt = product.title;
+                        image.loading = "lazy";
+                        var details = document.createElement("div");
+                        var title = document.createElement("h3");
+                        var description = document.createElement("p");
+                        var price = document.createElement("strong");
+                        var seller = document.createElement("p");
+                        var bank = document.createElement("p");
+                        title.textContent = product.title;
+                        description.textContent = product.description;
+                        price.textContent = new Intl.NumberFormat("en-NG", {
+                            style: "currency",
+                            currency: "NGN",
+                            maximumFractionDigits: 0
+                        }).format(product.price);
+                        seller.textContent = "Seller: " + product.sellerName;
+                        bank.textContent = product.bankName + " · " + product.accountName +
+                            " · Account " + product.accountNumber;
+                        details.append(title, description, price, seller, bank);
+                        card.append(image, details);
+                        productGrid.append(card);
+                    });
+                    marketplaceStatus.textContent =
+                        "These are community listings. Verify the seller and account details before any direct transfer.";
+                } catch (error) {
+                    marketplaceStatus.textContent = error.message || "Marketplace listings could not be loaded.";
+                }
+            }
+
+            if (chatApiUrl) {
+                marketplaceStatus.textContent = "Loading approved listings...";
+                loadProducts();
+            }
+
+            productImage.addEventListener("change", function () {
+                var file = productImage.files && productImage.files[0];
+                if (imagePreviewUrl) URL.revokeObjectURL(imagePreviewUrl);
+                imagePreviewUrl = "";
+                imagePreview.hidden = true;
+                if (!file) return;
+                if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 2_000_000) {
+                    productImage.value = "";
+                    listingStatus.textContent = "Choose a JPEG, PNG, or WebP photo no larger than 2 MB.";
+                    return;
+                }
+                imagePreviewUrl = URL.createObjectURL(file);
+                imagePreview.src = imagePreviewUrl;
+                imagePreview.hidden = false;
+            });
+
+            function readImageAsDataUrl(file) {
+                return new Promise(function (resolve, reject) {
+                    var reader = new FileReader();
+                    reader.onload = function () { resolve(reader.result); };
+                    reader.onerror = function () { reject(new Error("The product photo could not be read.")); };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            listingForm.addEventListener("submit", async function (event) {
+                event.preventDefault();
+                if (!chatApiUrl || !listingTurnstileToken) return;
+
+                var file = productImage.files && productImage.files[0];
+                if (!file) {
+                    listingStatus.textContent = "Choose a product photo before submitting.";
+                    return;
+                }
+
+                listingButton.disabled = true;
+                listingStatus.textContent = "Sending your listing for review...";
+                try {
+                    var imageData = await readImageAsDataUrl(file);
+                    var response = await fetch(chatApiUrl + "/api/marketplace/listings", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            title: document.getElementById("product-title").value,
+                            description: document.getElementById("product-description").value,
+                            price: Number(document.getElementById("product-price").value),
+                            sellerName: document.getElementById("seller-name").value,
+                            sellerEmail: document.getElementById("seller-email").value,
+                            bankName: document.getElementById("product-bank").value,
+                            accountName: document.getElementById("account-name").value,
+                            accountNumber: document.getElementById("account-number").value,
+                            accountConsent: document.getElementById("account-consent").checked,
+                            imageData: imageData,
+                            turnstileToken: listingTurnstileToken
+                        })
+                    });
+                    var result = await response.json();
+                    if (!response.ok) throw new Error(result.error || "The listing could not be submitted.");
+                    listingForm.reset();
+                    if (imagePreviewUrl) URL.revokeObjectURL(imagePreviewUrl);
+                    imagePreviewUrl = "";
+                    imagePreview.removeAttribute("src");
+                    imagePreview.hidden = true;
+                    listingStatus.textContent = result.message;
+                } catch (error) {
+                    listingStatus.textContent = error.message || "The listing could not be submitted.";
+                } finally {
+                    listingTurnstileToken = "";
+                    listingButton.disabled = true;
+                    if (listingTurnstileWidgetId !== null) window.turnstile.reset(listingTurnstileWidgetId);
+                }
+            });
 
         fetch("index.html")
             .then(function (response) {
@@ -101,6 +391,58 @@
             searchStatus.textContent = matches.length
                 ? matches.length + (matches.length === 1 ? " result found." : " results found.")
                 : "No characters or chapters found. Try another search.";
+        });
+
+        function addBubble(role, content) {
+            var bubble = document.createElement("p");
+            var name = document.createElement("strong");
+            var text = document.createElement("span");
+            bubble.className = "chat-bubble " + (role === "assistant" ? "sam-bubble" : "reader-bubble");
+            name.textContent = role === "assistant" ? "Sam" : "You";
+            text.textContent = content;
+            bubble.append(name, text);
+            chatMessages.append(bubble);
+            bubble.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }
+
+        chatForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+            var message = chatInput.value.trim();
+            if (!message || !chatApiUrl || !turnstileToken) return;
+
+            conversation.push({ role: "user", content: message });
+            addBubble("user", message);
+            chatInput.value = "";
+            isSending = true;
+            sendButton.disabled = true;
+            chatStatus.textContent = "Sam is thinking...";
+
+            try {
+                var response = await fetch(chatApiUrl + "/api/chat", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        messages: conversation.slice(-10),
+                        turnstileToken: turnstileToken
+                    })
+                });
+                var result = await response.json();
+                if (!response.ok || typeof result.reply !== "string") {
+                    throw new Error(result.error || "Sam couldn't reply just now.");
+                }
+                conversation.push({ role: "assistant", content: result.reply });
+                addBubble("assistant", result.reply);
+                chatStatus.textContent = "Sam replied.";
+            } catch (error) {
+                chatStatus.textContent = error.message || "Chat is temporarily unavailable. Please try again.";
+            } finally {
+                isSending = false;
+                turnstileToken = "";
+                if (turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId);
+                chatInput.disabled = !(chatApiUrl && turnstileSiteKey);
+                sendButton.disabled = true;
+                chatInput.focus();
+            }
         });
     </script>
 </body>
