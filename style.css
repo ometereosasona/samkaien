@@ -236,6 +236,76 @@ a {
     color: var(--muted);
 }
 
+.site-search {
+    display: grid;
+    gap: 10px;
+    padding: 22px 26px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--panel);
+}
+
+.site-search label {
+    font-weight: 700;
+}
+
+.site-search input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 15px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #0c1222;
+    color: var(--text);
+    font: inherit;
+}
+
+.site-search input::placeholder {
+    color: #858da5;
+}
+
+.search-status {
+    min-height: 24px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.search-results {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.search-results:empty {
+    display: none;
+}
+
+.search-results a {
+    display: grid;
+    gap: 3px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #0c1222;
+    text-decoration: none;
+}
+
+.search-results a:hover {
+    border-color: rgba(183, 215, 255, 0.5);
+}
+
+.search-results strong {
+    color: var(--silver);
+}
+
+.search-results span {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
 .soul-quiz {
     display: grid;
     grid-template-columns: 1fr 1.2fr;
