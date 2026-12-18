@@ -456,6 +456,43 @@ section[id^="chapter"] {
         var(--panel);
 }
 
+.story-lock {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    padding: 48px 24px;
+    border: 1px solid rgba(183, 215, 255, 0.22);
+    border-radius: 18px;
+    background:
+        radial-gradient(ellipse at 50% 0, rgba(91, 126, 201, 0.16), transparent 55%),
+        var(--panel);
+    text-align: center;
+}
+
+.story-lock .eyebrow,
+.story-lock h2,
+.story-lock p {
+    margin: 0;
+}
+
+.story-lock h2 {
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+}
+
+.story-lock > p:not(.eyebrow) {
+    max-width: 560px;
+    color: var(--muted);
+}
+
+.chapter-content {
+    margin-top: 40px;
+}
+
+.chapter-content > .section-heading {
+    margin-bottom: 30px;
+}
+
 section[id^="chapter"] h1 {
     margin: 0 0 24px;
     color: var(--silver);
@@ -601,6 +638,7 @@ section[id^="chapter"] > p {
 .payment-card form {
     display: grid;
     gap: 8px;
+    margin: 14px 0 24px;
 }
 
 .payment-card input,
@@ -620,6 +658,16 @@ section[id^="chapter"] > p {
     color: #11182a;
     cursor: pointer;
     font-weight: 700;
+}
+
+.payment-card button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.payment-card label {
+    margin-top: 4px;
+    color: #e2e6f2;
 }
 
 :focus-visible {

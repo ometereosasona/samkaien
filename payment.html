@@ -6,6 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Unlock Sam Kaien</title>
+    <meta name="story-api-url" content="">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -29,15 +30,115 @@
                 <strong>9052953681</strong>
             </p>
 
-            <h3>GOT A COUPON?</h3>
-            <p>Use <strong>samuel100</strong> for 100% off. This public code can be used by anyone.</p>
+            <h3>USE A COUPON</h3>
+            <p>The public coupon <strong>samuel100</strong> gives 100% off and can be used by anyone.</p>
+            <form id="coupon-form">
+                <label for="coupon">Coupon code</label>
+                <input type="text" id="coupon" name="coupon" autocomplete="off" required>
+                <button type="submit">REDEEM COUPON</button>
+            </form>
 
-            <p>After transferring, contact the site owner with your payment reference for manual review.</p>
-            <p class="payment-notice" role="note">
-                This website does not currently verify transfers or restrict access to the story. The chapters are already public.
+            <h3>REQUEST ACCESS AFTER TRANSFER</h3>
+            <p>Enter your transfer details below. The site owner will manually confirm the payment and send you an access code.</p>
+            <form id="payment-request-form">
+                <label for="name">Your name</label>
+                <input type="text" id="name" name="name" maxlength="120" autocomplete="name" required>
+
+                <label for="email">Your email</label>
+                <input type="email" id="email" name="email" maxlength="254" autocomplete="email" required>
+
+                <label for="reference">OPay payment reference</label>
+                <input type="text" id="reference" name="reference" maxlength="160" required>
+                <button type="submit">SEND FOR REVIEW</button>
+            </form>
+
+            <h3>ALREADY HAVE AN ACCESS CODE?</h3>
+            <form id="access-code-form">
+                <label for="access-code">Access code</label>
+                <input type="text" id="access-code" name="accessCode" autocomplete="one-time-code" required>
+                <button type="submit">UNLOCK THE STORY</button>
+            </form>
+
+            <p id="checkout-status" class="payment-notice" role="status" aria-live="polite">
+                Secure access is not connected yet. Please do not transfer until checkout is enabled.
             </p>
         </section>
     </main>
+    <script>
+        var apiUrl = document.querySelector('meta[name="story-api-url"]').content.replace(/\/$/, "");
+        var statusMessage = document.getElementById("checkout-status");
+        if (!apiUrl) {
+            document.querySelectorAll("#payment button, #coupon-form button, #access-code-form button").forEach(function (button) {
+                button.disabled = true;
+            });
+        }
+
+        async function sendRequest(path, body) {
+            if (!apiUrl) {
+                throw new Error("Secure access is not connected yet. Please try again later.");
+            }
+            var response = await fetch(apiUrl + path, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body)
+            });
+            var result = await response.json();
+            if (!response.ok) {
+                throw new Error(result.error || "The request could not be completed.");
+            }
+            return result;
+        }
+
+        function showError(error) {
+            statusMessage.textContent = error.message;
+        }
+
+        document.getElementById("coupon-form").addEventListener("submit", async function (event) {
+            event.preventDefault();
+            statusMessage.textContent = "Checking coupon...";
+            try {
+                var result = await sendRequest("/api/access", {
+                    coupon: document.getElementById("coupon").value
+                });
+                localStorage.setItem("samkaien-access-token", result.token);
+                statusMessage.textContent = "Coupon accepted. Opening the story...";
+                window.location.assign("index.html#story-access");
+            } catch (error) {
+                showError(error);
+            }
+        });
+
+        document.getElementById("payment-request-form").addEventListener("submit", async function (event) {
+            event.preventDefault();
+            statusMessage.textContent = "Sending your details for manual review...";
+            try {
+                var result = await sendRequest("/api/payment-requests", {
+                    name: document.getElementById("name").value,
+                    email: document.getElementById("email").value,
+                    reference: document.getElementById("reference").value
+                });
+                statusMessage.textContent = result.message;
+                document.getElementById("payment-request-form").reset();
+            } catch (error) {
+                showError(error);
+            }
+        });
+
+        document.getElementById("access-code-form").addEventListener("submit", async function (event) {
+            event.preventDefault();
+            statusMessage.textContent = "Checking your access code...";
+            try {
+                var result = await sendRequest("/api/access", {
+                    accessCode: document.getElementById("access-code").value
+                });
+                localStorage.setItem("samkaien-access-token", result.token);
+                statusMessage.textContent = "Access confirmed. Opening the story...";
+                window.location.assign("index.html#story-access");
+            } catch (error) {
+                showError(error);
+            }
+        });
+    </script>
 </body>
 
 </html>
